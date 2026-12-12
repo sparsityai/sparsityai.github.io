@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SparsityAI | Inteligencia artificial eficiente, privada y responsable</title>
+<meta name="description" content="SparsityAI SpA desarrolla soluciones de inteligencia artificial, capacita equipos y asesora en uso responsable de IA. Valparaíso, Chile.">
+<meta property="og:title" content="SparsityAI">
+<meta property="og:description" content="Inteligencia artificial eficiente, privada y responsable. Desarrollo, capacitación y consultoría desde Valparaíso, Chile.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sparsityai.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231A252C'/%3E%3Cg fill='%2348C9B0'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='22' cy='15' r='3'/%3E%3Ccircle cx='15' cy='22' r='3'/%3E%3C/g%3E%3Cg fill='%23536571'%3E%3Ccircle cx='15' cy='8' r='1.5'/%3E%3Ccircle cx='22' cy='8' r='1.5'/%3E%3Ccircle cx='8' cy='15' r='1.5'/%3E%3Ccircle cx='15' cy='15' r='1.5'/%3E%3Ccircle cx='8' cy='22' r='1.5'/%3E%3Ccircle cx='22' cy='22' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  :root {
+    --grafito: #1A252C;
+    --pizarra: #2C3E50;
+    --gris: #F4F6F7;
+    --borde: #DDE3E6;
+    --texto: #1A252C;
+    --suave: #56656F;
+    --acento: #2A9D8F;
+    --acento-claro: #48C9B0;
+    --ancho: 1080px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--texto);
+    background: #fff;
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  a { color: var(--acento); }
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+
+  /* Encabezado */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(26, 37, 44, 0.96);
+    backdrop-filter: blur(6px);
+  }
+  header .contenedor { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: 0.2px; }
+  .marca svg { width: 30px; height: 30px; }
+  nav a { color: #C9D3D8; text-decoration: none; margin-left: 24px; font-size: 15px; }
+  nav a:hover { color: #fff; }
+
+  /* Portada */
+  .portada { background: var(--grafito); color: #fff; padding: 88px 0 96px; overflow: hidden; }
+  .portada .contenedor { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .portada h1 { font-size: 44px; line-height: 1.15; font-weight: 700; margin-bottom: 20px; }
+  .portada h1 span { color: var(--acento-claro); }
+  .portada p { color: #C9D3D8; font-size: 19px; max-width: 560px; margin-bottom: 32px; }
+  .boton {
+    display: inline-block; background: var(--acento); color: #fff; text-decoration: none;
+    padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 16px;
+  }
+  .boton:hover { background: #238377; }
+  .boton.secundario { background: transparent; border: 1px solid #536571; margin-left: 10px; }
+  .boton.secundario:hover { border-color: #C9D3D8; }
+  .matriz { display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; max-width: 360px; margin-left: auto; }
+  .matriz i { display: block; aspect-ratio: 1; border-radius: 50%; background: #34444F; }
+  .matriz i.on { background: var(--acento-claro); transform: scale(1.35); }
+  .matriz-nota { max-width: 360px; margin: 18px 0 0 auto; color: #8796A0; font-size: 13px; text-align: right; }
+
+  /* Secciones */
+  section { padding: 80px 0; }
+  section.gris { background: var(--gris); }
+  .etiqueta { color: var(--acento); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+  h2 { font-size: 32px; line-height: 1.2; color: var(--grafito); margin-bottom: 16px; }
+  .intro { color: var(--suave); max-width: 680px; margin-bottom: 44px; }
+
+  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 28px; }
+  section.gris .tarjeta { border-color: #E1E7EA; }
+  .tarjeta h3 { font-size: 19px; color: var(--pizarra); margin-bottom: 10px; }
+  .tarjeta p { color: var(--suave); font-size: 16px; }
+  .tarjeta ul { color: var(--suave); font-size: 16px; padding-left: 18px; margin-top: 8px; }
+  .tarjeta li { margin-bottom: 4px; }
+
+  .principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .principio .num { font-size: 15px; font-weight: 700; color: var(--acento); border-bottom: 2px solid var(--acento); display: inline-block; padding-bottom: 4px; margin-bottom: 14px; }
+  .principio h3 { font-size: 19px; color: var(--pizarra); margin-bottom: 8px; }
+  .principio p { color: var(--suave); font-size: 16px; }
+
+  .equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .persona { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 28px; }
+  .persona h3 { font-size: 20px; color: var(--grafito); }
+  .persona .cargo { color: var(--acento); font-weight: 600; font-size: 15px; margin-bottom: 12px; }
+  .persona p { color: var(--suave); font-size: 16px; }
+
+  .contacto { background: var(--pizarra); color: #fff; text-align: center; }
+  .contacto h2 { color: #fff; }
+  .contacto p { color: #C9D3D8; max-width: 620px; margin: 0 auto 30px; }
+
+  footer { background: var(--grafito); color: #8796A0; font-size: 14px; padding: 28px 0; }
+  footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 860px) {
+    .portada .contenedor { grid-template-columns: 1fr; }
+    .matriz, .matriz-nota { margin-left: 0; max-width: 280px; }
+    .matriz-nota { text-align: left; }
+    .principios { grid-template-columns: 1fr; }
+    .portada h1 { font-size: 34px; }
+    nav { display: none; }
+  }
+  @media (max-width: 480px) {
+    .boton.secundario { margin: 12px 0 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="contenedor">
+    <a class="marca" href="#">
+      <svg viewBox="0 0 30 30" aria-hidden="true">
+        <rect width="30" height="30" rx="6" fill="#2C3E50"/>
+        <g fill="#48C9B0"><circle cx="8" cy="8" r="3"/><circle cx="22" cy="15" r="3"/><circle cx="15" cy="22" r="3"/></g>
+        <g fill="#536571"><circle cx="15" cy="8" r="1.5"/><circle cx="22" cy="8" r="1.5"/><circle cx="8" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><circle cx="8" cy="22" r="1.5"/><circle cx="22" cy="22" r="1.5"/></g>
+      </svg>
+      SparsityAI
+    </a>
+    <nav>
+      <a href="#servicios">Servicios</a>
+      <a href="#enfoque">Enfoque</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<div class="portada">
+  <div class="contenedor">
+    <div>
+      <h1>Inteligencia artificial <span>eficiente, privada y responsable</span></h1>
+      <p>Desarrollamos soluciones de IA que funcionan con los recursos que tu organización ya tiene, mantienen tus datos bajo tu control y cumplen la normativa. También capacitamos a tu equipo para usarlas.</p>
+      <a class="boton" href="#contacto">Conversemos</a>
+      <a class="boton secundario" href="#servicios">Ver servicios</a>
+    </div>
+    <div aria-hidden="true">
+      <div class="matriz" id="matriz"></div>
+      <p class="matriz-nota">Sparsity: usar solo las conexiones que importan.</p>
+    </div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="contenedor">
+    <div class="etiqueta">Servicios</div>
+    <h2>Qué hacemos</h2>
+    <p class="intro">Trabajamos con empresas, instituciones y organismos públicos, desde la idea inicial hasta un sistema en funcionamiento.</p>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3>Desarrollo de soluciones con IA</h3>
+        <p>Sistemas a medida, probados con datos reales antes de entrar en uso:</p>
+        <ul>
+          <li>Asistentes que responden con base en tus documentos (RAG)</li>
+          <li>Agentes que automatizan tareas</li>
+          <li>Visión computacional y lectura de documentos (OCR)</li>
+          <li>Modelos predictivos y detección de anomalías</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3>IA local y eficiente</h3>
+        <p>Modelos comprimidos (cuantización, poda y destilación) que funcionan en servidores propios, computadores con GPU de consumo o dispositivos embebidos. Menor costo de operación y sin enviar datos sensibles a terceros.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Capacitación</h3>
+        <p>Cursos y talleres de IA generativa, Python y ciencia de datos, con ejercicios prácticos sobre problemas del propio equipo. Desde el uso responsable de herramientas hasta la construcción de prototipos.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Consultoría, ética y gobernanza</h3>
+        <p>Identificamos dónde la IA aporta y dónde no, evaluamos riesgos y definimos reglas de uso: protección de datos personales, transparencia sobre el uso de IA y criterios para revisar sus resultados.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>Investigación y desarrollo</h3>
+        <p>Formulación y ejecución de proyectos de I+D con financiamiento público o privado, en colaboración con universidades y centros de investigación.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="enfoque" class="gris">
+  <div class="contenedor">
+    <div class="etiqueta">Enfoque</div>
+    <h2>Cómo trabajamos</h2>
+    <p class="intro">El nombre viene de la sparsity (dispersión): en un modelo bien diseñado, la mayoría de los parámetros pueden eliminarse sin perder calidad. Aplicamos la misma idea a cada proyecto.</p>
+    <div class="principios">
+      <div class="principio">
+        <div class="num">01</div>
+        <h3>El modelo justo</h3>
+        <p>Elegimos el modelo más pequeño que resuelve el problema. Así baja el costo, mejora la velocidad y se puede operar en la infraestructura disponible.</p>
+      </div>
+      <div class="principio">
+        <div class="num">02</div>
+        <h3>Datos bajo tu control</h3>
+        <p>Cuando la información es sensible, la solución se despliega en tus servidores o en la nube que elijas, sin compartir datos con proveedores externos.</p>
+      </div>
+      <div class="principio">
+        <div class="num">03</div>
+        <h3>Resultados medibles</h3>
+        <p>Cada sistema se evalúa con métricas acordadas y casos reales antes de usarse, y se entrega con documentación y capacitación al equipo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipo">
+  <div class="contenedor">
+    <div class="etiqueta">Equipo</div>
+    <h2>Quiénes somos</h2>
+    <p class="intro">Combinamos investigación aplicada en IA con formación en filosofía y ética.</p>
+    <div class="equipo">
+      <div class="persona">
+        <h3>Gabriel Olmos Leiva</h3>
+        <div class="cargo">Cofundador, área técnica</div>
+        <p>Ingeniero Civil Electrónico y Magíster en Ciencias de la Ingeniería (PUCV). Profesor de Inteligencia Artificial Generativa en la Pontificia Universidad Católica de Valparaíso. Primer autor de un artículo en <em>Expert Systems with Applications</em> sobre RAG para informes técnicos mineros. Ha participado en proyectos FONDEF, FONDECYT y CORFO en salud, minería y educación.</p>
+      </div>
+      <div class="persona">
+        <h3>Sebastián Vallejos Contreras</h3>
+        <div class="cargo">Cofundador, ética y gobernanza</div>
+        <p>Licenciado en Teología y Magíster en Filosofía. Trabaja en los criterios éticos y de uso responsable de las soluciones de SparsityAI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="contenedor">
+    <h2>Conversemos sobre tu proyecto</h2>
+    <p>Cuéntanos qué problema quieres resolver y te respondemos con una propuesta concreta.</p>
+    <a class="boton" href="mailto:sparsityai.cl@gmail.com">sparsityai.cl@gmail.com</a>
+  </div>
+</section>
+
+<footer>
+  <div class="contenedor">
+    <span>SparsityAI SpA, RUT 78.576.677-6</span>
+    <span>Valparaíso, Chile</span>
+  </div>
+</footer>
+
+<script>
+  // Matriz dispersa decorativa: pocas celdas activas.
+  (function () {
+    var m = document.getElementById('matriz');
+    var activas = [3, 12, 27, 31, 46, 58, 64, 79, 85, 97];
+    for (var i = 0; i < 100; i++) {
+      var c = document.createElement('i');
+      if (activas.indexOf(i) !== -1) c.className = 'on';
+      m.appendChild(c);
+    }
+  })();
+</script>
+</body>
+</html>
