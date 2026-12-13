@@ -8,102 +8,139 @@
 <meta property="og:title" content="SparsityAI">
 <meta property="og:description" content="Inteligencia artificial eficiente, privada y responsable. Desarrollo, capacitación y consultoría desde Valparaíso, Chile.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://sparsityai.github.io/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%231A252C'/%3E%3Cg fill='%2348C9B0'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='22' cy='15' r='3'/%3E%3Ccircle cx='15' cy='22' r='3'/%3E%3C/g%3E%3Cg fill='%23536571'%3E%3Ccircle cx='15' cy='8' r='1.5'/%3E%3Ccircle cx='22' cy='8' r='1.5'/%3E%3Ccircle cx='8' cy='15' r='1.5'/%3E%3Ccircle cx='15' cy='15' r='1.5'/%3E%3Ccircle cx='8' cy='22' r='1.5'/%3E%3Ccircle cx='22' cy='22' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:url" content="https://sparsityai.cl/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='6' fill='%23000'/%3E%3Cg fill='%235EEAD4'%3E%3Ccircle cx='8' cy='8' r='3'/%3E%3Ccircle cx='22' cy='15' r='3'/%3E%3Ccircle cx='15' cy='22' r='3'/%3E%3C/g%3E%3Cg fill='%23333'%3E%3Ccircle cx='15' cy='8' r='1.5'/%3E%3Ccircle cx='22' cy='8' r='1.5'/%3E%3Ccircle cx='8' cy='15' r='1.5'/%3E%3Ccircle cx='15' cy='15' r='1.5'/%3E%3Ccircle cx='8' cy='22' r='1.5'/%3E%3Ccircle cx='22' cy='22' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
-    --grafito: #1A252C;
-    --pizarra: #2C3E50;
-    --gris: #F4F6F7;
-    --borde: #DDE3E6;
-    --texto: #1A252C;
-    --suave: #56656F;
-    --acento: #2A9D8F;
-    --acento-claro: #48C9B0;
-    --ancho: 1080px;
+    --negro: #000;
+    --panel: #0A0A0A;
+    --linea: #1C1C1C;
+    --linea-fuerte: #2A2A2A;
+    --texto: #EDEDED;
+    --suave: #8C8C8C;
+    --tenue: #555;
+    --acento: #5EEAD4;
+    --ancho: 1120px;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     color: var(--texto);
-    background: #fff;
+    background: var(--negro);
     line-height: 1.6;
     font-size: 17px;
+    -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--acento); }
-  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 24px; }
+  ::selection { background: var(--acento); color: #000; }
+  a { color: inherit; }
+  .contenedor { max-width: var(--ancho); margin: 0 auto; padding: 0 28px; }
+  .mono { font-family: var(--mono); }
 
   /* Encabezado */
   header {
-    position: sticky; top: 0; z-index: 10;
-    background: rgba(26, 37, 44, 0.96);
-    backdrop-filter: blur(6px);
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--linea);
   }
   header .contenedor { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .marca { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: 0.2px; }
-  .marca svg { width: 30px; height: 30px; }
-  nav a { color: #C9D3D8; text-decoration: none; margin-left: 24px; font-size: 15px; }
-  nav a:hover { color: #fff; }
+  .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: 0.2px; }
+  .marca svg { width: 26px; height: 26px; }
+  nav a { color: var(--suave); text-decoration: none; margin-left: 28px; font-size: 14px; transition: color .2s; }
+  nav a:hover { color: var(--texto); }
 
   /* Portada */
-  .portada { background: var(--grafito); color: #fff; padding: 88px 0 96px; overflow: hidden; }
-  .portada .contenedor { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
-  .portada h1 { font-size: 44px; line-height: 1.15; font-weight: 700; margin-bottom: 20px; }
-  .portada h1 span { color: var(--acento-claro); }
-  .portada p { color: #C9D3D8; font-size: 19px; max-width: 560px; margin-bottom: 32px; }
-  .boton {
-    display: inline-block; background: var(--acento); color: #fff; text-decoration: none;
-    padding: 13px 26px; border-radius: 6px; font-weight: 600; font-size: 16px;
+  .portada { position: relative; min-height: 100vh; display: flex; align-items: center; overflow: hidden; }
+  #red { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .portada::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 30% 50%, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.4) 45%, rgba(0,0,0,0) 75%),
+                linear-gradient(to bottom, rgba(0,0,0,0) 70%, #000 100%);
   }
-  .boton:hover { background: #238377; }
-  .boton.secundario { background: transparent; border: 1px solid #536571; margin-left: 10px; }
-  .boton.secundario:hover { border-color: #C9D3D8; }
-  .matriz { display: grid; grid-template-columns: repeat(10, 1fr); gap: 12px; max-width: 360px; margin-left: auto; }
-  .matriz i { display: block; aspect-ratio: 1; border-radius: 50%; background: #34444F; }
-  .matriz i.on { background: var(--acento-claro); transform: scale(1.35); }
-  .matriz-nota { max-width: 360px; margin: 18px 0 0 auto; color: #8796A0; font-size: 13px; text-align: right; }
+  .portada .contenedor { position: relative; z-index: 2; width: 100%; padding-top: 64px; }
+  .estado { font-family: var(--mono); font-size: 13px; color: var(--suave); margin-bottom: 28px; display: flex; gap: 10px; align-items: center; }
+  .estado b { color: var(--acento); font-weight: 400; min-width: 4ch; display: inline-block; }
+  .punto { width: 7px; height: 7px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 10px var(--acento); animation: latido 2s infinite; }
+  @keyframes latido { 50% { opacity: .3; } }
+  .portada h1 { font-size: clamp(40px, 6.4vw, 80px); line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; max-width: 640px; margin-bottom: 28px; }
+  .portada h1 span { color: var(--tenue); }
+  .portada h1 em { font-style: normal; color: var(--acento); }
+  .portada p { color: var(--suave); font-size: 19px; max-width: 560px; margin-bottom: 40px; }
+  .boton {
+    display: inline-block; background: var(--texto); color: #000; text-decoration: none;
+    padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: background .2s, transform .2s;
+  }
+  .boton:hover { background: var(--acento); transform: translateY(-1px); }
+  .boton.secundario { background: transparent; color: var(--texto); border: 1px solid var(--linea-fuerte); margin-left: 10px; }
+  .boton.secundario:hover { border-color: var(--texto); background: transparent; }
 
   /* Secciones */
-  section { padding: 80px 0; }
-  section.gris { background: var(--gris); }
-  .etiqueta { color: var(--acento); font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
-  h2 { font-size: 32px; line-height: 1.2; color: var(--grafito); margin-bottom: 16px; }
-  .intro { color: var(--suave); max-width: 680px; margin-bottom: 44px; }
+  section { padding: 120px 0; border-top: 1px solid var(--linea); }
+  .etiqueta { font-family: var(--mono); color: var(--acento); font-size: 13px; margin-bottom: 18px; }
+  h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -0.025em; margin-bottom: 18px; font-weight: 700; }
+  .intro { color: var(--suave); max-width: 640px; margin-bottom: 56px; }
 
-  .tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
-  .tarjeta { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 28px; }
-  section.gris .tarjeta { border-color: #E1E7EA; }
-  .tarjeta h3 { font-size: 19px; color: var(--pizarra); margin-bottom: 10px; }
-  .tarjeta p { color: var(--suave); font-size: 16px; }
-  .tarjeta ul { color: var(--suave); font-size: 16px; padding-left: 18px; margin-top: 8px; }
-  .tarjeta li { margin-bottom: 4px; }
+  /* Servicios: grilla de celdas */
+  .celdas { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--linea); border-left: 1px solid var(--linea); }
+  .celda {
+    position: relative; padding: 34px 30px 38px; border-right: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+    background: var(--negro); transition: background .3s;
+  }
+  .celda::before {
+    content: ""; position: absolute; inset: -1px; border: 1px solid var(--acento); opacity: 0; transition: opacity .3s; pointer-events: none;
+  }
+  .celda:hover { background: var(--panel); }
+  .celda:hover::before { opacity: 1; }
+  .celda .n { font-family: var(--mono); font-size: 12px; color: var(--tenue); margin-bottom: 40px; display: block; }
+  .celda h3 { font-size: 20px; letter-spacing: -0.01em; margin-bottom: 12px; font-weight: 600; }
+  .celda p, .celda li { color: var(--suave); font-size: 15.5px; }
+  .celda ul { list-style: none; margin-top: 10px; }
+  .celda li { padding-left: 16px; position: relative; margin-bottom: 4px; }
+  .celda li::before { content: ""; position: absolute; left: 0; top: 11px; width: 6px; height: 1px; background: var(--acento); }
+  .celda.ancha { grid-column: span 2; }
 
-  .principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .principio .num { font-size: 15px; font-weight: 700; color: var(--acento); border-bottom: 2px solid var(--acento); display: inline-block; padding-bottom: 4px; margin-bottom: 14px; }
-  .principio h3 { font-size: 19px; color: var(--pizarra); margin-bottom: 8px; }
+  /* Enfoque */
+  .principios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  .principio .num { font-family: var(--mono); font-size: 56px; line-height: 1; color: transparent; -webkit-text-stroke: 1px var(--linea-fuerte); margin-bottom: 22px; transition: -webkit-text-stroke-color .3s, color .3s; }
+  .principio:hover .num { -webkit-text-stroke-color: var(--acento); }
+  .principio h3 { font-size: 20px; margin-bottom: 10px; font-weight: 600; }
   .principio p { color: var(--suave); font-size: 16px; }
 
-  .equipo { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
-  .persona { background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 28px; }
-  .persona h3 { font-size: 20px; color: var(--grafito); }
-  .persona .cargo { color: var(--acento); font-weight: 600; font-size: 15px; margin-bottom: 12px; }
+  /* Equipo */
+  .equipo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .persona { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 34px; }
+  .persona h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  .persona .cargo { font-family: var(--mono); color: var(--acento); font-size: 13px; margin: 6px 0 18px; }
   .persona p { color: var(--suave); font-size: 16px; }
+  .persona em { color: var(--texto); }
 
-  .contacto { background: var(--pizarra); color: #fff; text-align: center; }
-  .contacto h2 { color: #fff; }
-  .contacto p { color: #C9D3D8; max-width: 620px; margin: 0 auto 30px; }
+  /* Contacto */
+  .contacto { text-align: center; padding: 140px 0; position: relative; overflow: hidden; }
+  .contacto::before {
+    content: ""; position: absolute; left: 50%; top: 55%; width: 640px; height: 640px; transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(94,234,212,0.10) 0%, rgba(94,234,212,0) 60%); pointer-events: none;
+  }
+  .contacto .contenedor { position: relative; }
+  .contacto p { color: var(--suave); max-width: 560px; margin: 0 auto 40px; }
+  .correo {
+    display: inline-block; font-size: clamp(24px, 4.2vw, 48px); font-weight: 600; letter-spacing: -0.02em;
+    text-decoration: none; border-bottom: 1px solid var(--linea-fuerte); padding-bottom: 6px; transition: color .2s, border-color .2s;
+  }
+  .correo:hover { color: var(--acento); border-color: var(--acento); }
 
-  footer { background: var(--grafito); color: #8796A0; font-size: 14px; padding: 28px 0; }
+  footer { border-top: 1px solid var(--linea); color: var(--tenue); font-size: 13px; padding: 30px 0; font-family: var(--mono); }
   footer .contenedor { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-  @media (max-width: 860px) {
-    .portada .contenedor { grid-template-columns: 1fr; }
-    .matriz, .matriz-nota { margin-left: 0; max-width: 280px; }
-    .matriz-nota { text-align: left; }
-    .principios { grid-template-columns: 1fr; }
-    .portada h1 { font-size: 34px; }
+  @media (max-width: 900px) {
+    #red { opacity: 0.45; }
+    .celdas { grid-template-columns: 1fr; }
+    .celda.ancha { grid-column: auto; }
+    .principios, .equipo { grid-template-columns: 1fr; }
     nav { display: none; }
+    section { padding: 88px 0; }
   }
   @media (max-width: 480px) {
     .boton.secundario { margin: 12px 0 0 0; }
@@ -116,9 +153,8 @@
   <div class="contenedor">
     <a class="marca" href="#">
       <svg viewBox="0 0 30 30" aria-hidden="true">
-        <rect width="30" height="30" rx="6" fill="#2C3E50"/>
-        <g fill="#48C9B0"><circle cx="8" cy="8" r="3"/><circle cx="22" cy="15" r="3"/><circle cx="15" cy="22" r="3"/></g>
-        <g fill="#536571"><circle cx="15" cy="8" r="1.5"/><circle cx="22" cy="8" r="1.5"/><circle cx="8" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><circle cx="8" cy="22" r="1.5"/><circle cx="22" cy="22" r="1.5"/></g>
+        <g fill="#5EEAD4"><circle cx="8" cy="8" r="3"/><circle cx="22" cy="15" r="3"/><circle cx="15" cy="22" r="3"/></g>
+        <g fill="#333"><circle cx="15" cy="8" r="1.5"/><circle cx="22" cy="8" r="1.5"/><circle cx="8" cy="15" r="1.5"/><circle cx="15" cy="15" r="1.5"/><circle cx="8" cy="22" r="1.5"/><circle cx="22" cy="22" r="1.5"/></g>
       </svg>
       SparsityAI
     </a>
@@ -132,27 +168,24 @@
 </header>
 
 <div class="portada">
+  <canvas id="red" aria-hidden="true"></canvas>
   <div class="contenedor">
-    <div>
-      <h1>Inteligencia artificial <span>eficiente, privada y responsable</span></h1>
-      <p>Desarrollamos soluciones de IA que funcionan con los recursos que tu organización ya tiene, mantienen tus datos bajo tu control y cumplen la normativa. También capacitamos a tu equipo para usarlas.</p>
-      <a class="boton" href="#contacto">Conversemos</a>
-      <a class="boton secundario" href="#servicios">Ver servicios</a>
-    </div>
-    <div aria-hidden="true">
-      <div class="matriz" id="matriz"></div>
-      <p class="matriz-nota">Sparsity: usar solo las conexiones que importan.</p>
-    </div>
+    <div class="estado"><span class="punto"></span>conexiones activas: <b id="pct">100%</b></div>
+    <h1>Inteligencia artificial <span>que usa solo lo necesario.</span> <em>Eficiente, privada y responsable.</em></h1>
+    <p>Desarrollamos soluciones de IA que funcionan con los recursos que tu organización ya tiene, mantienen tus datos bajo tu control y cumplen la normativa. También capacitamos a tu equipo para usarlas.</p>
+    <a class="boton" href="#contacto">Conversemos</a>
+    <a class="boton secundario" href="#servicios">Ver servicios</a>
   </div>
 </div>
 
 <section id="servicios">
   <div class="contenedor">
-    <div class="etiqueta">Servicios</div>
+    <div class="etiqueta">// servicios</div>
     <h2>Qué hacemos</h2>
     <p class="intro">Trabajamos con empresas, instituciones y organismos públicos, desde la idea inicial hasta un sistema en funcionamiento.</p>
-    <div class="tarjetas">
-      <div class="tarjeta">
+    <div class="celdas">
+      <div class="celda ancha">
+        <span class="n">01</span>
         <h3>Desarrollo de soluciones con IA</h3>
         <p>Sistemas a medida, probados con datos reales antes de entrar en uso:</p>
         <ul>
@@ -162,29 +195,33 @@
           <li>Modelos predictivos y detección de anomalías</li>
         </ul>
       </div>
-      <div class="tarjeta">
+      <div class="celda">
+        <span class="n">02</span>
         <h3>IA local y eficiente</h3>
-        <p>Modelos comprimidos (cuantización, poda y destilación) que funcionan en servidores propios, computadores con GPU de consumo o dispositivos embebidos. Menor costo de operación y sin enviar datos sensibles a terceros.</p>
+        <p>Modelos comprimidos (cuantización, poda y destilación) que funcionan en servidores propios o GPU de consumo. Menor costo y sin enviar datos sensibles a terceros.</p>
       </div>
-      <div class="tarjeta">
+      <div class="celda">
+        <span class="n">03</span>
         <h3>Capacitación</h3>
-        <p>Cursos y talleres de IA generativa, Python y ciencia de datos, con ejercicios prácticos sobre problemas del propio equipo. Desde el uso responsable de herramientas hasta la construcción de prototipos.</p>
+        <p>Cursos y talleres de IA generativa, Python y ciencia de datos, con ejercicios sobre problemas del propio equipo.</p>
       </div>
-      <div class="tarjeta">
+      <div class="celda">
+        <span class="n">04</span>
         <h3>Consultoría, ética y gobernanza</h3>
-        <p>Identificamos dónde la IA aporta y dónde no, evaluamos riesgos y definimos reglas de uso: protección de datos personales, transparencia sobre el uso de IA y criterios para revisar sus resultados.</p>
+        <p>Dónde la IA aporta y dónde no, evaluación de riesgos y reglas de uso: datos personales, transparencia y revisión de resultados.</p>
       </div>
-      <div class="tarjeta">
+      <div class="celda">
+        <span class="n">05</span>
         <h3>Investigación y desarrollo</h3>
-        <p>Formulación y ejecución de proyectos de I+D con financiamiento público o privado, en colaboración con universidades y centros de investigación.</p>
+        <p>Proyectos de I+D con financiamiento público o privado, junto a universidades y centros de investigación.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="enfoque" class="gris">
+<section id="enfoque">
   <div class="contenedor">
-    <div class="etiqueta">Enfoque</div>
+    <div class="etiqueta">// enfoque</div>
     <h2>Cómo trabajamos</h2>
     <p class="intro">El nombre viene de la sparsity (dispersión): en un modelo bien diseñado, la mayoría de los parámetros pueden eliminarse sin perder calidad. Aplicamos la misma idea a cada proyecto.</p>
     <div class="principios">
@@ -209,18 +246,18 @@
 
 <section id="equipo">
   <div class="contenedor">
-    <div class="etiqueta">Equipo</div>
+    <div class="etiqueta">// equipo</div>
     <h2>Quiénes somos</h2>
     <p class="intro">Combinamos investigación aplicada en IA con formación en filosofía y ética.</p>
     <div class="equipo">
       <div class="persona">
         <h3>Gabriel Olmos Leiva</h3>
-        <div class="cargo">Cofundador, área técnica</div>
+        <div class="cargo">cofundador, área técnica</div>
         <p>Ingeniero Civil Electrónico y Magíster en Ciencias de la Ingeniería (PUCV). Profesor de Inteligencia Artificial Generativa en la Pontificia Universidad Católica de Valparaíso. Primer autor de un artículo en <em>Expert Systems with Applications</em> sobre RAG para informes técnicos mineros. Ha participado en proyectos FONDEF, FONDECYT y CORFO en salud, minería y educación.</p>
       </div>
       <div class="persona">
         <h3>Sebastián Vallejos Contreras</h3>
-        <div class="cargo">Cofundador, ética y gobernanza</div>
+        <div class="cargo">cofundador, ética y gobernanza</div>
         <p>Licenciado en Teología y Magíster en Filosofía. Trabaja en los criterios éticos y de uso responsable de las soluciones de SparsityAI.</p>
       </div>
     </div>
@@ -229,9 +266,10 @@
 
 <section id="contacto" class="contacto">
   <div class="contenedor">
+    <div class="etiqueta">// contacto</div>
     <h2>Conversemos sobre tu proyecto</h2>
     <p>Cuéntanos qué problema quieres resolver y te respondemos con una propuesta concreta.</p>
-    <a class="boton" href="mailto:sparsityai.cl@gmail.com">sparsityai.cl@gmail.com</a>
+    <a class="correo" href="mailto:contacto@sparsityai.cl">contacto@sparsityai.cl</a>
   </div>
 </section>
 
@@ -243,15 +281,120 @@
 </footer>
 
 <script>
-  // Matriz dispersa decorativa: pocas celdas activas.
+  // Autoencoder completo que se va apagando hasta dejar solo las rutas necesarias. Se repite en ciclo.
   (function () {
-    var m = document.getElementById('matriz');
-    var activas = [3, 12, 27, 31, 46, 58, 64, 79, 85, 97];
-    for (var i = 0; i < 100; i++) {
-      var c = document.createElement('i');
-      if (activas.indexOf(i) !== -1) c.className = 'on';
-      m.appendChild(c);
+    var cv = document.getElementById('red'), ctx = cv.getContext('2d');
+    var pct = document.getElementById('pct');
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var capas = [8, 6, 4, 2, 4, 6, 8];
+    var etiquetas = { 0: 'entrada', 3: 'código', 6: 'salida' };
+    var nodos = [], aristas = [], W, H, dpr, inicio = null, mx = -1e4, my = -1e4, FINAL = 0;
+    // tiempos del ciclo (ms)
+    var LLENO = 1800, PODA = 5000, DISPERSO = 7000, VUELTA = 1400;
+    var CICLO = LLENO + PODA + DISPERSO + VUELTA;
+
+    function armar() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var x0 = W * 0.47, x1 = W * 0.95;
+      if (W < 900) { x0 = W * 0.08; x1 = W * 0.92; }
+      var paso = Math.min(H * 0.07, 64);
+      nodos = capas.map(function (n, c) {
+        var fila = [];
+        for (var i = 0; i < n; i++) {
+          fila.push({ x: x0 + (x1 - x0) * c / (capas.length - 1), y: H * 0.52 + (i - (n - 1) / 2) * paso, vida: 0 });
+        }
+        return fila;
+      });
     }
+
+    function sortear() {
+      aristas = [];
+      for (var c = 0; c < capas.length - 1; c++)
+        for (var a = 0; a < capas[c]; a++)
+          for (var b = 0; b < capas[c + 1]; b++)
+            aristas.push({ c: c, a: a, b: b, ruta: false, f: Math.random(), r: Math.random() });
+      // rutas que sobreviven: de la entrada a la salida pasando por el código
+      for (var k = 0; k < 4; k++) {
+        var i = Math.floor(Math.random() * capas[0]);
+        for (var c2 = 0; c2 < capas.length - 1; c2++) {
+          var j = Math.floor(Math.random() * capas[c2 + 1]);
+          aristas.forEach(function (e) { if (e.c === c2 && e.a === i && e.b === j) e.ruta = true; });
+          i = j;
+        }
+      }
+      var vivas = aristas.filter(function (e) { return e.ruta; }).length;
+      FINAL = vivas / aristas.length;
+      // las rutas se apagan al final; el resto en orden aleatorio
+      aristas.sort(function (p, q) { return (p.ruta ? 0 : 1) - (q.ruta ? 0 : 1) || p.r - q.r; });
+      aristas.forEach(function (e, n) { e.rango = n / aristas.length; });
+    }
+
+    function suave(x) { return x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x); }
+
+    function dibujar(ts) {
+      if (inicio === null) inicio = ts;
+      var t = ts - inicio;
+      if (t >= CICLO) { inicio = ts; t = 0; sortear(); }
+      var u; // fracción de conexiones encendidas
+      if (t < LLENO) u = 1;
+      else if (t < LLENO + PODA) u = 1 - (1 - FINAL) * suave((t - LLENO) / PODA);
+      else if (t < LLENO + PODA + DISPERSO) u = FINAL;
+      else u = FINAL + (1 - FINAL) * suave((t - LLENO - PODA - DISPERSO) / VUELTA);
+      var disperso = u <= FINAL + 0.001;
+      pct.textContent = Math.round(u * 100) + '%';
+      ctx.clearRect(0, 0, W, H);
+      nodos.forEach(function (f) { f.forEach(function (n) { n.vida = 0; }); });
+
+      aristas.forEach(function (ed) {
+        var A = nodos[ed.c][ed.a], B = nodos[ed.c + 1][ed.b];
+        var vida = Math.max(0, Math.min(1, (u - ed.rango) * 30));
+        if (vida <= 0) return;
+        A.vida = Math.max(A.vida, vida); B.vida = Math.max(B.vida, vida);
+        if (ed.ruta && disperso) {
+          ctx.strokeStyle = 'rgba(94,234,212,0.6)'; ctx.lineWidth = 1.3;
+        } else {
+          ctx.strokeStyle = 'rgba(255,255,255,' + (0.16 * vida) + ')'; ctx.lineWidth = 0.7;
+        }
+        ctx.beginPath(); ctx.moveTo(A.x, A.y); ctx.lineTo(B.x, B.y); ctx.stroke();
+        if (ed.ruta && disperso && !quieto) {
+          var s = ((ts / 1400) + ed.c * 0.14 + ed.f * 0.1) % 1;
+          ctx.fillStyle = 'rgba(94,234,212,' + (0.95 * Math.sin(s * Math.PI)) + ')';
+          ctx.beginPath(); ctx.arc(A.x + (B.x - A.x) * s, A.y + (B.y - A.y) * s, 2, 0, 6.29); ctx.fill();
+        }
+      });
+
+      nodos.forEach(function (fila) {
+        fila.forEach(function (n) {
+          var d = Math.hypot(n.x - mx, n.y - my), cerca = Math.max(0, 1 - d / 140);
+          var activo = disperso && n.vida > 0;
+          var base = 0.12 + 0.5 * n.vida;
+          // anillo exterior para dejar ver la neurona apagada
+          ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.arc(n.x, n.y, 5.5, 0, 6.29); ctx.stroke();
+          ctx.fillStyle = (activo || cerca > 0) ? 'rgba(94,234,212,' + Math.max(activo ? 0.95 : 0, 0.35 + 0.65 * cerca) + ')' : 'rgba(255,255,255,' + base + ')';
+          if (activo) { ctx.shadowColor = '#5EEAD4'; ctx.shadowBlur = 12; }
+          ctx.beginPath(); ctx.arc(n.x, n.y, 3 + 1.5 * cerca, 0, 6.29); ctx.fill();
+          ctx.shadowBlur = 0;
+        });
+      });
+
+      ctx.font = '11px ui-monospace, Menlo, monospace'; ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.3)';
+      Object.keys(etiquetas).forEach(function (c) {
+        var f = nodos[c], ultimo = f[f.length - 1];
+        ctx.fillText(etiquetas[c], f[0].x, ultimo.y + 30);
+      });
+      requestAnimationFrame(dibujar);
+    }
+
+    window.addEventListener('resize', armar);
+    cv.parentElement.addEventListener('mousemove', function (ev) {
+      var r = cv.getBoundingClientRect(); mx = ev.clientX - r.left; my = ev.clientY - r.top;
+    });
+    cv.parentElement.addEventListener('mouseleave', function () { mx = my = -1e4; });
+    armar(); sortear(); requestAnimationFrame(dibujar);
   })();
 </script>
 </body>
