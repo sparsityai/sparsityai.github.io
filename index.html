@@ -111,14 +111,6 @@
   .principio h3 { font-size: 20px; margin-bottom: 10px; font-weight: 600; }
   .principio p { color: var(--suave); font-size: 16px; }
 
-  /* Equipo */
-  .equipo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .persona { background: var(--panel); border: 1px solid var(--linea); border-radius: 14px; padding: 34px; }
-  .persona h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
-  .persona .cargo { font-family: var(--mono); color: var(--acento); font-size: 13px; margin: 6px 0 18px; }
-  .persona p { color: var(--suave); font-size: 16px; }
-  .persona em { color: var(--texto); }
-
   /* Contacto */
   .contacto { text-align: center; padding: 140px 0; position: relative; overflow: hidden; }
   .contacto::before {
@@ -140,7 +132,7 @@
     #red { opacity: 0.45; }
     .celdas { grid-template-columns: 1fr; }
     .celda.ancha { grid-column: auto; }
-    .principios, .equipo { grid-template-columns: 1fr; }
+    .principios { grid-template-columns: 1fr; }
     nav { display: none; }
     section { padding: 88px 0; }
   }
@@ -162,7 +154,7 @@
     <nav>
       <a href="#servicios">Servicios</a>
       <a href="#enfoque">Enfoque</a>
-      <a href="#equipo">Equipo</a>
+      <a href="/equipo/">Equipo</a>
       <a href="#contacto">Contacto</a>
     </nav>
   </div>
@@ -240,26 +232,6 @@
         <div class="num">03</div>
         <h3>Resultados medibles</h3>
         <p>Cada sistema se evalúa con métricas acordadas y casos reales antes de usarse, y se entrega con documentación y capacitación al equipo.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="equipo">
-  <div class="contenedor">
-    <div class="etiqueta">// equipo</div>
-    <h2>Quiénes somos</h2>
-    <p class="intro">Combinamos investigación aplicada en IA con formación en filosofía y ética.</p>
-    <div class="equipo">
-      <div class="persona">
-        <h3>Gabriel Olmos Leiva</h3>
-        <div class="cargo">cofundador, área técnica</div>
-        <p>Ingeniero Civil Electrónico y Magíster en Ciencias de la Ingeniería (PUCV). Profesor de Inteligencia Artificial Generativa en la Pontificia Universidad Católica de Valparaíso. Primer autor de un artículo en <em>Expert Systems with Applications</em> sobre RAG para informes técnicos mineros. Ha participado en proyectos FONDEF, FONDECYT y CORFO en salud, minería y educación.</p>
-      </div>
-      <div class="persona">
-        <h3>Sebastián Vallejos Contreras</h3>
-        <div class="cargo">cofundador, ética y gobernanza</div>
-        <p>Licenciado en Teología y Magíster en Filosofía. Trabaja en los criterios éticos y de uso responsable de las soluciones de SparsityAI.</p>
       </div>
     </div>
   </div>
